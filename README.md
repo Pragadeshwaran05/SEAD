@@ -1,75 +1,94 @@
-# SEAD – Research & Innovation Platform
+ <div align="center">
 
-<p align="center">
-  <strong>A Unified Platform for Research, Collaboration and Innovation</strong>
-</p>
+# 🟢 SEAD
+## Research & Innovation Platform
 
-<p align="center">
-  Connecting Students, Researchers, Mentors, Industry Experts and Institutions.
-</p>
+### 🚀 Connecting Research • Collaboration • Innovation
+
+**A Unified Platform for Students, Researchers, Mentors, Industry Experts and Institutions.**
+
+![Next.js](https://img.shields.io/badge/Next.js-000000?style=for-the-badge&logo=next.js&logoColor=white)
+![React](https://img.shields.io/badge/React-20232A?style=for-the-badge&logo=react&logoColor=61DAFB)
+![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=for-the-badge&logo=typescript&logoColor=white)
+![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-06B6D4?style=for-the-badge&logo=tailwindcss&logoColor=white)
+![MongoDB](https://img.shields.io/badge/MongoDB-47A248?style=for-the-badge&logo=mongodb&logoColor=white)
+
+</div>
 
 ---
 
-## About SEAD
+## 🌟 About SEAD
 
-**SEAD (Research & Innovation Platform)** is a web-based platform designed to simplify and coordinate academic research activities, project management, collaboration and research paper submissions.
+**SEAD (Research & Innovation Platform)** is a web-based platform designed to simplify academic research activities, project management, collaboration and research paper submissions.
 
-The platform provides a centralized environment where students and researchers can submit research projects, collaborate with team members, communicate with mentors, manage research papers and track their research progress.
+It provides a centralized environment where students and researchers can:
 
-SEAD also provides administrators with tools to manage users, institutions, research projects, submissions, reviewers and platform activities.
+- 🔬 Create and manage research projects.
+- 🤝 Collaborate with other researchers.
+- 👨‍🏫 Communicate with mentors.
+- 📄 Submit and manage research papers.
+- 📊 Track research progress.
+- 🏆 Manage publications and achievements.
 
-## Objectives
+SEAD also provides administrators with centralized tools to manage users, institutions, research projects, submissions and reviewer activities.
 
-- Provide a centralized research management platform.
-- Encourage collaboration between students, researchers and mentors.
-- Simplify research project submission and monitoring.
-- Organize research paper submission and approval workflows.
-- Improve communication between researchers and mentors.
-- Support institutions in managing research activities.
-- Provide administrators with centralized monitoring and management tools.
+---
 
-## User Roles
+## 🎯 Project Objectives
 
-SEAD is designed to support the following user roles:
-
-| Role | Responsibilities |
+| 🎯 Objective | 📝 Description |
 |---|---|
-| Student | Submit research projects, collaborate with teams and track progress. |
-| Mentor | Guide students and provide research feedback. |
-| Researcher | Manage research projects, papers and collaborations. |
-| Industry Expert | Provide industry guidance and expertise. |
-| College | Participate in and manage institutional research activities. |
-| SEAD Admin | Manage users, projects, submissions, reviewers and platform operations. |
+| Centralized Research | Bring research activities together in one platform. |
+| Collaboration | Connect students, researchers and mentors. |
+| Project Management | Simplify research project submission and monitoring. |
+| Paper Management | Organize research paper submission and approval. |
+| Communication | Improve interaction between researchers and mentors. |
+| Administration | Provide centralized platform management. |
 
-## Main Modules
+---
 
-### 1. Student Module
-- Student dashboard.
+## 👥 User Roles
+
+<div align="center">
+
+| Role | Main Responsibility |
+|:---:|---|
+| 🎓 **Student** | Submit research projects and collaborate with teams. |
+| 👨‍🏫 **Mentor** | Guide students and provide research feedback. |
+| 🔬 **Researcher** | Manage research projects, papers and collaborations. |
+| 🏭 **Industry Expert** | Provide industry guidance and expertise. |
+| 🏛️ **College** | Manage institutional research participation. |
+| 🛡️ **SEAD Admin** | Manage users, projects, submissions and platform operations. |
+
+</div>
+
+---
+
+## 🧩 Main Modules
+
+### 🎓 1. Student Module
+- Student dashboard and project statistics.
 - Research project submission.
-- My Projects.
-- Team Collaboration.
-- Mentor communication.
-- Project progress tracking.
+- My Projects and progress tracking.
+- Team collaboration and communication.
+- Mentor interaction.
 - Certificates and achievements.
 - Student profile and settings.
 
-### 2. Researcher Module
+### 🔬 2. Researcher Module
 - Researcher dashboard.
-- Research project creation and management.
+- Create and manage research projects.
 - Research collaborations.
 - Research paper management.
 - Publication management.
 - Research submissions.
 - Mentor communication.
-- Reviewer feedback.
-- Notifications and researcher profile.
+- Reviewer feedback and notifications.
 
-### 3. Admin Module
+### 🛡️ 3. Admin Module
 - Dashboard overview and analytics.
-- User management.
-- Student and faculty management.
-- Researcher management.
-- Institution management.
+- User and institution management.
+- Student, faculty and researcher management.
 - Research project management.
 - Research paper management.
 - Submission and approval management.
@@ -77,225 +96,235 @@ SEAD is designed to support the following user roles:
 - Reports and analytics.
 - Notifications and system settings.
 
-### 4. Mentor Module
+### 👨‍🏫 4. Mentor Module
 - Mentor dashboard.
 - Student and project monitoring.
 - Research guidance.
 - Feedback and communication.
 - Project progress review.
 
-### 5. Industry Expert Module
+### 🏭 5. Industry Expert Module
 - Industry expert profile.
 - Research collaboration.
 - Industry guidance.
 - Project interaction and feedback.
 
-### 6. College Module
+### 🏛️ 6. College Module
 - Institution profile.
 - Student and faculty information.
 - Research project monitoring.
 - Institutional research activities.
 - Reports and analytics.
 
-## Technology Stack
+---
+
+## 💻 Technology Stack
+
+<div align="center">
 
 | Technology | Purpose |
-|---|---|
-| Next.js | Full-stack web application framework |
-| React.js | User interface development |
-| TypeScript | Type-safe application development |
-| Tailwind CSS | Responsive UI styling |
-| MongoDB Atlas | Cloud database |
-| MongoDB Node.js Driver | Database connectivity |
-| bcryptjs | Password hashing |
-| jose | Authentication token handling |
-| Lucide React | Icons and interface elements |
-| Recharts | Dashboard charts and analytics |
+|:---:|---|
+| ⚫ Next.js | Full-stack application framework |
+| ⚛️ React.js | User interface development |
+| 🔷 TypeScript | Type-safe development |
+| 🎨 Tailwind CSS | Responsive styling |
+| 🍃 MongoDB Atlas | Cloud database |
+| 🔐 bcryptjs | Password hashing |
+| 🔑 jose | Authentication token handling |
+| 📊 Recharts | Dashboard visualizations |
+| ✨ Lucide React | Interface icons |
 
-## Application Architecture
+</div>
 
-SEAD follows a full-stack architecture:
+---
+
+## 🏗️ System Architecture
 
 ```text
-             SEAD Platform
-                   |
-             Next.js Frontend
-                   |
-          React + TypeScript
-                   |
-          Next.js API Routes
-                   |
-        Authentication & Security
-                   |
-           MongoDB Node.js Driver
-                   |
-              MongoDB Atlas
+                 🌐 SEAD PLATFORM
+                        |
+                ⚛️ Next.js Frontend
+                        |
+              React + TypeScript
+                        |
+                 API Routes
+                        |
+           🔐 Authentication & Security
+                        |
+             MongoDB Node.js Driver
+                        |
+                 🍃 MongoDB Atlas
 ```
 
-## Key Features
+---
 
-- Role-based authentication and access control.
-- Secure password hashing.
-- Research project management.
-- Team collaboration.
-- Research submission workflows.
-- Mentor and reviewer communication.
-- Administrative approval processes.
-- Dashboard statistics and analytics.
-- Responsive user interface.
-- MongoDB-based data management.
+## ✨ Key Features
 
-## Installation and Setup
+- 🔐 Secure authentication and role-based access.
+- 👥 Multiple user roles and dedicated dashboards.
+- 🔬 Research project creation and management.
+- 🤝 Team collaboration.
+- 📄 Research paper submission workflows.
+- 👨‍🏫 Mentor and reviewer communication.
+- ✅ Administrative approval processes.
+- 📊 Interactive dashboard charts and analytics.
+- 🔔 Notifications and activity updates.
+- 📱 Responsive user interface.
+- ☁️ Cloud database integration.
 
-Follow these steps to run SEAD locally.
+---
 
-### Prerequisites
+## 📁 Project Structure
 
-Install the following:
+```text
+SEAD/
+│
+├── 📂 app/
+│   ├── 📂 admin/
+│   ├── 📂 student/
+│   ├── 📂 login/
+│   ├── 📂 register/
+│   └── 📂 api/
+│
+├── 📂 components/
+│   ├── 📂 admin/
+│   └── 📂 student/
+│
+├── 📂 lib/
+│   └── mongodb.ts
+│
+├── 📂 public/
+│
+├── 📂 scripts/
+│
+├── 📄 .gitignore
+├── 📄 package.json
+├── 📄 package-lock.json
+└── 📄 README.md
+```
 
-- Node.js
-- npm
-- Git
-- MongoDB Atlas account
-- Visual Studio Code (recommended)
+---
 
-### 1. Clone the Repository
+## ⚙️ Installation & Setup
+
+### 1️⃣ Clone the Repository
 
 ```bash
 git clone https://github.com/YOUR_GITHUB_USERNAME/SEAD.git
 ```
 
-### 2. Navigate to the Project
+### 2️⃣ Navigate to the Project
 
 ```bash
 cd SEAD
 ```
 
-### 3. Install Dependencies
+### 3️⃣ Install Dependencies
 
 ```bash
 npm install
 ```
 
-### 4. Configure Environment Variables
+### 4️⃣ Configure Environment Variables
 
-Create a file named `.env.local` in the project root.
-
-Add the following variables:
+Create `.env.local` in the project root:
 
 ```env
 MONGODB_URI=your_mongodb_connection_string
 AUTH_SECRET=your_secure_authentication_secret
 ```
 
-**Important:** Replace the placeholders with your own credentials. Never upload `.env.local` to GitHub.
+⚠️ **Important:** Never upload `.env.local` or expose your database credentials and authentication secrets.
 
-### 5. Start the Development Server
+### 5️⃣ Run the Development Server
 
 ```bash
 npm run dev
 ```
 
-### 6. Open the Application
-
-Visit:
+### 6️⃣ Open in Browser
 
 ```text
 http://localhost:3000
 ```
 
-## Project Structure
+---
 
-```text
-SEAD/
-│
-├── app/
-│   ├── admin/
-│   ├── student/
-│   ├── login/
-│   ├── register/
-│   └── api/
-│
-├── components/
-│   ├── admin/
-│   └── student/
-│
-├── lib/
-│   ├── mongodb.ts
-│   └── shared application utilities
-│
-├── public/
-│
-├── scripts/
-│
-├── .gitignore
-├── package.json
-├── package-lock.json
-├── README.md
-└── .env.local (not committed)
-```
+## 🗄️ Database
 
-## Database
+SEAD uses **MongoDB Atlas** for cloud-based data storage.
 
-SEAD uses **MongoDB Atlas** as its cloud database.
+Application data includes:
 
-The database stores application information such as:
+- 👤 User accounts and roles.
+- 🔬 Research projects.
+- 📄 Research submissions.
+- 🤝 Team collaboration records.
+- 🏛️ Institutional information.
+- 📝 Reviewer and approval records.
 
-- User accounts and roles.
-- Research projects.
-- Research submissions.
-- Team collaboration records.
-- Institutional information.
-- Reviewer and approval records.
+Database operations are handled through secure server-side application logic.
 
-Database access is handled through secure server-side application logic.
+---
 
-## Security
+## 🔒 Security
 
-- Passwords are stored as bcrypt hashes.
+- Passwords are stored using bcrypt hashing.
 - Authentication uses signed tokens.
-- Session cookies use HTTP-only settings.
-- Role-based access control protects restricted modules.
-- Database credentials are maintained in environment variables.
-- Sensitive environment files are excluded from version control.
+- HTTP-only session cookies help protect authentication sessions.
+- Role-based access controls restrict protected modules.
+- Database credentials are stored in environment variables.
+- Sensitive configuration files are excluded from Git.
 
-## Future Enhancements
+---
 
-- AI-assisted research domain classification.
-- Intelligent mentor matching.
-- Advanced research paper discovery.
-- Researcher publication and ORCID integration.
-- Advanced research analytics.
-- Improved collaboration and communication tools.
-- Research dataset management.
-- Research workflow automation.
+## 🚀 Future Enhancements
 
-## Development Status
+- 🤖 AI-assisted research domain classification.
+- 🎯 Intelligent mentor matching.
+- 🔎 Advanced research paper discovery.
+- 🌐 ORCID and researcher identity integration.
+- 📊 Advanced research analytics.
+- 📂 Research dataset management.
+- ⚡ Research workflow automation.
 
-SEAD is under active development. Features and modules are being implemented and integrated progressively.
+---
 
-Some modules and workflows may still be under development.
+## 📌 Development Status
 
-## Contribution
+![Development](https://img.shields.io/badge/Status-Under_Development-orange?style=for-the-badge)
 
-Contributions and suggestions are welcome.
+SEAD is under active development. Modules and workflows are being progressively implemented, tested and integrated.
+
+---
+
+## 🤝 Contribution
+
+Suggestions and contributions are welcome!
 
 1. Fork the repository.
-2. Create a new feature branch.
+2. Create a feature branch.
 3. Make your changes.
 4. Commit your changes.
 5. Submit a pull request.
 
-## License
+---
 
-This project is currently maintained as an academic and research platform project. Licensing details can be added when the project license is finalized.
+## 📜 License
+
+This project is currently maintained as an academic and research platform project. Licensing details will be added when finalized.
 
 ---
 
-<p align="center">
-  <strong>SEAD – Connecting Research, Collaboration and Innovation.</strong>
-</p>
+<div align="center">
 
-<p align="center">
-  Built to make research more organized, accessible and collaborative.
-</p>
+# 🟢 SEAD
+
+### Research • Collaboration • Innovation
+
+**Building a connected research ecosystem for tomorrow.**
+
+![Made with Next.js](https://img.shields.io/badge/Made_with-Next.js-black?style=flat-square&logo=next.js)
+![Powered by MongoDB](https://img.shields.io/badge/Powered_by-MongoDB-green?style=flat-square&logo=mongodb)
+
+</div>
