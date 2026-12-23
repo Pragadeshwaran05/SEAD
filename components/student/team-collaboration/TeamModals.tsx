@@ -551,7 +551,7 @@ export function JoinTeamModal({
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           mode: "teamId",
-          teamQuery: preview.teamCode || preview.id,
+          teamQuery: preview.teamCode || preview.teamId,
           message: requestMessage,
         }),
       });

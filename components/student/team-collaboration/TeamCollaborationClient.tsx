@@ -25,6 +25,7 @@ import MeetingsCalendarTab from "@/components/student/team-collaboration/Meeting
 import TaskManagementTab from "@/components/student/team-collaboration/TaskManagementTab";
 import {
   CreateTeamModal,
+  JoinTeamModal,
   ProjectDetailsModal,
   QuickActionModals,
   TeamSettingsModal,
@@ -77,6 +78,7 @@ export default function TeamCollaborationClient({
   const [loadingWorkspace, setLoadingWorkspace] = useState(false);
 
   const [createTeamOpen, setCreateTeamOpen] = useState(false);
+  const [joinTeamOpen, setJoinTeamOpen] = useState(false);
   const [teamSettingsOpen, setTeamSettingsOpen] = useState(false);
   const [projectDetailsOpen, setProjectDetailsOpen] = useState(false);
   const [quickAction, setQuickAction] = useState<
@@ -175,6 +177,7 @@ export default function TeamCollaborationClient({
             onSelectTeam={(id) => void handleSelectTeam(id)}
             onNavigateSection={setActiveSection}
             onOpenCreateTeam={() => setCreateTeamOpen(true)}
+            onOpenJoinTeam={() => setJoinTeamOpen(true)}
             onOpenTeamSettings={() => setTeamSettingsOpen(true)}
             onOpenProjectDetails={() => setProjectDetailsOpen(true)}
             onOpenQuickAction={(act) => setQuickAction(act)}
@@ -268,6 +271,16 @@ export default function TeamCollaborationClient({
         domains={initialData.domains}
         onClose={() => setCreateTeamOpen(false)}
         onCreated={(nextTeams, nextWorkspace) => {
+          setTeams(nextTeams);
+          setWorkspace(nextWorkspace);
+          setSelectedTeamId(nextWorkspace.team.id);
+        }}
+      />
+
+      <JoinTeamModal
+        open={joinTeamOpen}
+        onClose={() => setJoinTeamOpen(false)}
+        onJoined={(nextTeams, nextWorkspace) => {
           setTeams(nextTeams);
           setWorkspace(nextWorkspace);
           setSelectedTeamId(nextWorkspace.team.id);
