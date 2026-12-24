@@ -86,6 +86,40 @@ button {
   backdrop-filter: blur(2px);
 }
 
+/* Researcher mobile navigation drawer and modals (<dialog>) */
+.researcher-drawer-dialog {
+  inset: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  width: 100dvw;
+  max-width: none;
+  height: 100dvh;
+  max-height: none;
+  background: transparent;
+}
+
+.researcher-drawer-dialog::backdrop {
+  background: rgba(23, 34, 38, 0.64);
+  backdrop-filter: blur(2px);
+}
+
+.researcher-modal-dialog {
+  margin: auto;
+  padding: 0;
+  border: 0;
+  max-width: min(44rem, calc(100dvw - 2rem));
+  width: 100%;
+  border-radius: 1.25rem;
+  background: transparent;
+  overflow: visible;
+}
+
+.researcher-modal-dialog::backdrop {
+  background: rgba(23, 34, 38, 0.58);
+  backdrop-filter: blur(2px);
+}
+
 /* Native <progress> styling for Student Dashboard */
 .sead-progress {
   appearance: none;

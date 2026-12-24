@@ -44,6 +44,7 @@ export default function LoginPage() {
         mentor: "/mentor/dashboard",
         industry_expert: "/industry-expert/dashboard",
         college: "/college/dashboard",
+        researcher: "/researcher/dashboard",
         admin: "/admin/dashboard",
       };
 
