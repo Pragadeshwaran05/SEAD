@@ -1,4 +1,3 @@
-
 import { MongoClient } from "mongodb";
 
 const uri = process.env.MONGODB_URI;
@@ -9,23 +8,24 @@ if (!uri) {
 
 const options = {};
 
-let client: MongoClient;
-let clientPromise: Promise<MongoClient>;
-
 declare global {
   var _mongoClientPromise: Promise<MongoClient> | undefined;
 }
 
-if (process.env.NODE_ENV === "development") {
-  if (!global._mongoClientPromise) {
-    client = new MongoClient(uri, options);
-    global._mongoClientPromise = client.connect();
-  }
-
-  clientPromise = global._mongoClientPromise;
-} else {
-  client = new MongoClient(uri, options);
-  clientPromise = client.connect();
+function createClientPromise(): Promise<MongoClient> {
+  const client = new MongoClient(uri as string, options);
+  const promise = client.connect().catch((error) => {
+    // Clear cached promise on transient connection failures so future requests retry cleanly.
+    globalThis._mongoClientPromise = undefined;
+    throw error;
+  });
+  return promise;
 }
+
+if (!globalThis._mongoClientPromise) {
+  globalThis._mongoClientPromise = createClientPromise();
+}
+
+const clientPromise: Promise<MongoClient> = globalThis._mongoClientPromise;
 
 export default clientPromise;

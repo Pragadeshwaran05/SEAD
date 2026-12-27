@@ -7,6 +7,8 @@ import { ResearcherSidebarProvider } from "@/components/researcher/ResearcherSid
 import { ResearcherUserProvider } from "@/components/researcher/ResearcherUserContext";
 import ResearcherSidebar from "@/components/researcher/ResearcherSidebar";
 
+export const instant = false;
+
 export const metadata: Metadata = {
   title: "Researcher Workspace | SEAD",
   description:

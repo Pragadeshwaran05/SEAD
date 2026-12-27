@@ -3,7 +3,6 @@
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
 import {
   Bell,
   Building2,
@@ -63,7 +62,6 @@ export default function AdminTopHeader({
   notifications: initialNotifications,
   unreadCount: initialUnreadCount,
 }: AdminTopHeaderProps) {
-  const router = useRouter();
   const { admin } = useAdminUser();
   const { isMobileOpen, openMobileMenu } = useAdminSidebar();
 
@@ -164,13 +162,16 @@ export default function AdminTopHeader({
     if (loggingOut) return;
     setLoggingOut(true);
     try {
-      await fetch("/api/auth/logout", { method: "POST" });
+      await fetch("/api/auth/logout", {
+        method: "POST",
+        credentials: "same-origin",
+        cache: "no-store",
+      });
     } catch (err) {
       console.error("Logout failed:", err);
     } finally {
       setProfileOpen(false);
-      router.replace("/login");
-      router.refresh();
+      window.location.replace("/login");
     }
   }
 

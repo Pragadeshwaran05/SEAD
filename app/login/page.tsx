@@ -9,6 +9,35 @@ import {
   ArrowRight, ArrowLeft, ShieldCheck, Sparkles,
 } from "lucide-react";
 
+const IMPLEMENTED_DESTINATIONS: Record<string, { dashboard: string; prefix: string }> = {
+  student: { dashboard: "/student/dashboard", prefix: "/student" },
+  researcher: { dashboard: "/researcher/dashboard", prefix: "/researcher" },
+  admin: { dashboard: "/admin/dashboard", prefix: "/admin" },
+};
+
+function resolveDestination(role: unknown): string | null {
+  const normalized = typeof role === "string" ? role.trim().toLowerCase() : "";
+  const portal = IMPLEMENTED_DESTINATIONS[normalized];
+  if (!portal) {
+    return null;
+  }
+
+  if (typeof window !== "undefined") {
+    const nextParam = new URLSearchParams(window.location.search).get("next");
+    if (
+      nextParam &&
+      nextParam.startsWith("/") &&
+      !nextParam.startsWith("//") &&
+      !nextParam.includes("\\") &&
+      (nextParam === portal.prefix || nextParam.startsWith(`${portal.prefix}/`))
+    ) {
+      return nextParam;
+    }
+  }
+
+  return portal.dashboard;
+}
+
 export default function LoginPage() {
   const router = useRouter();
 
@@ -28,27 +57,32 @@ export default function LoginPage() {
       const response = await fetch("/api/auth/login", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
+        credentials: "same-origin",
+        cache: "no-store",
         body: JSON.stringify({ email, password, rememberMe }),
       });
 
       const data = await response.json();
 
-      if (!response.ok) {
-        setError(data.message || "Login failed. Please try again.");
+      if (!response.ok || !data?.success || !data?.user?.role) {
+        setError(data?.message || "Login failed. Please try again.");
         return;
       }
 
-      // Redirect according to the authenticated user's role.
-      const destinations: Record<string, string> = {
-        student: "/student/dashboard",
-        mentor: "/mentor/dashboard",
-        industry_expert: "/industry-expert/dashboard",
-        college: "/college/dashboard",
-        researcher: "/researcher/dashboard",
-        admin: "/admin/dashboard",
-      };
+      const role = String(data.user.role).trim().toLowerCase();
+      const destination = resolveDestination(role);
 
-      router.replace(destinations[data.user.role] || "/");
+      if (!destination) {
+        setError(
+          `Signed in as ${role.replaceAll("_", " ")}, but the dashboard for this role is not available yet.`
+        );
+        return;
+      }
+
+      // Use a full document navigation after Set-Cookie so Next.js does not serve
+      // a stale pre-login App Shell / Router Cache redirect, and refresh router state.
+      router.refresh();
+      window.location.replace(destination);
     } catch {
       setError("Unable to connect. Please try again.");
     } finally {
@@ -193,7 +227,7 @@ export default function LoginPage() {
             </form>
 
             <div className="mt-9 border-t border-gray-200 pt-7 text-center">
-              <p className="text-sm text-gray-600">Don't have an account?</p>
+              <p className="text-sm text-gray-600">Don&apos;t have an account?</p>
               <Link href="/register" className="mt-3 inline-flex items-center gap-2 font-bold text-[#087F83] transition hover:text-[#E5A52E]">
                 Create a New Account <ArrowRight size={17} />
               </Link>

@@ -1,14 +1,12 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { useRouter } from "next/navigation";
 import { AlertCircle, CheckCircle2, Loader2, LogOut, Save } from "lucide-react";
 import ResearcherTopHeader from "@/components/researcher/ResearcherTopHeader";
 import { useResearcherUser } from "@/components/researcher/ResearcherUserContext";
 import type { ResearcherSettingsData } from "@/lib/researcher-types";
 
 export default function ResearcherSettingsClient() {
-  const router = useRouter();
   const { researcher } = useResearcherUser();
   const [settings, setSettings] = useState<ResearcherSettingsData | null>(null);
   const [currentPassword, setCurrentPassword] = useState("");
@@ -53,9 +51,12 @@ export default function ResearcherSettingsClient() {
   }
 
   async function handleLogout() {
-    await fetch("/api/auth/logout", { method: "POST" });
-    router.replace("/login");
-    router.refresh();
+    await fetch("/api/auth/logout", {
+      method: "POST",
+      credentials: "same-origin",
+      cache: "no-store",
+    });
+    window.location.replace("/login");
   }
 
   return (

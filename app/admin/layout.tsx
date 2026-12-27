@@ -7,6 +7,8 @@ import { AdminSidebarProvider } from "@/components/admin/AdminSidebarContext";
 import { AdminUserProvider } from "@/components/admin/AdminUserContext";
 import AdminSidebar from "@/components/admin/AdminSidebar";
 
+export const instant = false;
+
 export const metadata: Metadata = {
   title: "Admin Workspace | SEAD",
   description:

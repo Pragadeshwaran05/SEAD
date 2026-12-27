@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import { usePathname, useRouter } from "next/navigation";
+import { usePathname } from "next/navigation";
 import {
   Award,
   FilePlus2,
@@ -85,7 +85,6 @@ function SidebarContent({
   onCloseMobile?: () => void;
   showCloseButton?: boolean;
 }) {
-  const router = useRouter();
   const [loggingOut, setLoggingOut] = useState(false);
 
   async function handleLogout() {
@@ -94,13 +93,14 @@ function SidebarContent({
     try {
       await fetch("/api/auth/logout", {
         method: "POST",
+        credentials: "same-origin",
+        cache: "no-store",
       });
     } catch (err) {
       console.error("Logout failed:", err);
     } finally {
       onNavigate?.();
-      router.replace("/login");
-      router.refresh();
+      window.location.replace("/login");
     }
   }
 

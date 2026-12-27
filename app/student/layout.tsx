@@ -7,6 +7,8 @@ import { StudentSidebarProvider } from "@/components/student/StudentSidebarConte
 import { StudentUserProvider } from "@/components/student/StudentUserContext";
 import StudentSidebar from "@/components/student/StudentSidebar";
 
+export const instant = false;
+
 export const metadata: Metadata = {
   title: "Student Portal | SEAD",
   description:

@@ -1,15 +1,19 @@
 import { cookies } from "next/headers";
-import { redirect } from "next/navigation";
-import { jwtVerify } from "jose";
+import { redirect, unstable_rethrow } from "next/navigation";
 import { ObjectId } from "mongodb";
 import clientPromise from "@/lib/mongodb";
+import {
+  SESSION_COOKIE_NAME,
+  normalizeRole,
+  verifySessionToken,
+} from "@/lib/auth-config";
 import type { AuthenticatedStudent } from "@/lib/student-types";
 
-export const SESSION_COOKIE_NAME = "sead_session";
+export { SESSION_COOKIE_NAME };
 
 export type StudentAuthResult =
   | { status: "authenticated"; student: AuthenticatedStudent }
-  | { status: "unauthenticated" }
+  | { status: "unauthenticated"; reason: "missing" | "invalid" }
   | { status: "forbidden"; role: string };
 
 interface UserDocument {
@@ -23,42 +27,27 @@ interface UserDocument {
   avatarUrl?: unknown;
 }
 
-function getAuthSecret(): Uint8Array | null {
-  const secret = process.env.AUTH_SECRET;
-  if (!secret || secret.length < 32) {
-    return null;
-  }
-  return new TextEncoder().encode(secret);
-}
-
 export async function getAuthenticatedStudent(): Promise<StudentAuthResult> {
+  // Always read cookies() outside try/catch so Next.js 16 never swallows its dynamic bailout signal
+  // or prerenders an unauthenticated redirect into the static/CDN cache.
+  const cookieStore = await cookies();
+  const token = cookieStore.get(SESSION_COOKIE_NAME)?.value;
+
+  if (!token) {
+    return { status: "unauthenticated", reason: "missing" };
+  }
+
+  const verified = await verifySessionToken(token);
+  if (!verified || !ObjectId.isValid(verified.userId)) {
+    return { status: "unauthenticated", reason: "invalid" };
+  }
+
   try {
-    const secretBytes = getAuthSecret();
-    if (!secretBytes) {
-      return { status: "unauthenticated" };
-    }
-
-    const cookieStore = await cookies();
-    const token = cookieStore.get(SESSION_COOKIE_NAME)?.value;
-
-    if (!token) {
-      return { status: "unauthenticated" };
-    }
-
-    const { payload } = await jwtVerify(token, secretBytes, {
-      algorithms: ["HS256"],
-    });
-
-    const userId = payload.sub;
-    if (!userId || !ObjectId.isValid(userId)) {
-      return { status: "unauthenticated" };
-    }
-
     const client = await clientPromise;
     const db = client.db("sead");
 
     const user = await db.collection<UserDocument>("users").findOne(
-      { _id: new ObjectId(userId) },
+      { _id: new ObjectId(verified.userId) },
       {
         projection: {
           fullName: 1,
@@ -73,10 +62,10 @@ export async function getAuthenticatedStudent(): Promise<StudentAuthResult> {
     );
 
     if (!user || user.isActive !== true) {
-      return { status: "unauthenticated" };
+      return { status: "unauthenticated", reason: "invalid" };
     }
 
-    const role = typeof user.role === "string" ? user.role : "";
+    const role = normalizeRole(user.role);
     if (role !== "student") {
       return { status: "forbidden", role: role || "unknown" };
     }
@@ -100,8 +89,10 @@ export async function getAuthenticatedStudent(): Promise<StudentAuthResult> {
         avatarUrl: typeof user.avatarUrl === "string" ? user.avatarUrl : null,
       },
     };
-  } catch {
-    return { status: "unauthenticated" };
+  } catch (error) {
+    unstable_rethrow(error);
+    console.error("Student auth database lookup failed:", error instanceof Error ? error.message : "unknown error");
+    throw error;
   }
 }
 
@@ -112,7 +103,9 @@ export async function requireStudentForPage(): Promise<
   const result = await getAuthenticatedStudent();
 
   if (result.status === "unauthenticated") {
-    redirect("/login");
+    redirect(
+      result.reason === "invalid" ? "/login?session=invalid" : "/login"
+    );
   }
 
   if (result.status === "forbidden") {

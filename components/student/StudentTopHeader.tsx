@@ -3,7 +3,6 @@
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
 import {
   Bell,
   ChevronDown,
@@ -46,7 +45,6 @@ export default function StudentTopHeader({
   notifications = [],
   unreadCount = 0,
 }: StudentTopHeaderProps) {
-  const router = useRouter();
   const student = useStudentUser();
   const { isMobileOpen, openMobileMenu } = useStudentSidebar();
 
@@ -87,13 +85,16 @@ export default function StudentTopHeader({
     if (loggingOut) return;
     setLoggingOut(true);
     try {
-      await fetch("/api/auth/logout", { method: "POST" });
+      await fetch("/api/auth/logout", {
+        method: "POST",
+        credentials: "same-origin",
+        cache: "no-store",
+      });
     } catch (err) {
       console.error("Logout failed:", err);
     } finally {
       setProfileOpen(false);
-      router.replace("/login");
-      router.refresh();
+      window.location.replace("/login");
     }
   }
 

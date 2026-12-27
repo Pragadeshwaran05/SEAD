@@ -1,15 +1,19 @@
 import { cookies } from "next/headers";
-import { redirect } from "next/navigation";
+import { redirect, unstable_rethrow } from "next/navigation";
 import { NextResponse } from "next/server";
-import { jwtVerify } from "jose";
 import { ObjectId } from "mongodb";
 import clientPromise from "@/lib/mongodb";
-import { SESSION_COOKIE_NAME } from "@/lib/student-auth";
+import {
+  SESSION_COOKIE_NAME,
+  applyNoStoreHeaders,
+  normalizeRole,
+  verifySessionToken,
+} from "@/lib/auth-config";
 import type { AuthenticatedResearcher } from "@/lib/researcher-types";
 
 export type ResearcherAuthResult =
   | { status: "authenticated"; researcher: AuthenticatedResearcher }
-  | { status: "unauthenticated" }
+  | { status: "unauthenticated"; reason: "missing" | "invalid" }
   | { status: "forbidden"; role: string };
 
 interface ResearcherUserDoc {
@@ -24,12 +28,6 @@ interface ResearcherUserDoc {
   createdAt?: unknown;
 }
 
-function getAuthSecret(): Uint8Array | null {
-  const secret = process.env.AUTH_SECRET;
-  if (!secret || secret.length < 32) return null;
-  return new TextEncoder().encode(secret);
-}
-
 function toIsoOrNull(val: unknown): string | null {
   if (val instanceof Date && !Number.isNaN(val.getTime())) return val.toISOString();
   if (typeof val === "string" && val.trim()) {
@@ -40,28 +38,26 @@ function toIsoOrNull(val: unknown): string | null {
 }
 
 export async function getAuthenticatedResearcher(): Promise<ResearcherAuthResult> {
+  // Always read cookies() outside try/catch so Next.js 16 never swallows its dynamic bailout signal
+  // or prerenders an unauthenticated redirect into the static/CDN cache.
+  const cookieStore = await cookies();
+  const token = cookieStore.get(SESSION_COOKIE_NAME)?.value;
+
+  if (!token) {
+    return { status: "unauthenticated", reason: "missing" };
+  }
+
+  const verified = await verifySessionToken(token);
+  if (!verified || !ObjectId.isValid(verified.userId)) {
+    return { status: "unauthenticated", reason: "invalid" };
+  }
+
   try {
-    const secretBytes = getAuthSecret();
-    if (!secretBytes) return { status: "unauthenticated" };
-
-    const cookieStore = await cookies();
-    const token = cookieStore.get(SESSION_COOKIE_NAME)?.value;
-    if (!token) return { status: "unauthenticated" };
-
-    const { payload } = await jwtVerify(token, secretBytes, {
-      algorithms: ["HS256"],
-    });
-
-    const userId = payload.sub;
-    if (!userId || !ObjectId.isValid(userId)) {
-      return { status: "unauthenticated" };
-    }
-
     const client = await clientPromise;
     const db = client.db("sead");
 
     const user = await db.collection<ResearcherUserDoc>("users").findOne(
-      { _id: new ObjectId(userId) },
+      { _id: new ObjectId(verified.userId) },
       {
         projection: {
           fullName: 1,
@@ -77,10 +73,10 @@ export async function getAuthenticatedResearcher(): Promise<ResearcherAuthResult
     );
 
     if (!user || user.isActive !== true) {
-      return { status: "unauthenticated" };
+      return { status: "unauthenticated", reason: "invalid" };
     }
 
-    const role = typeof user.role === "string" ? user.role : "";
+    const role = normalizeRole(user.role);
     if (role !== "researcher") {
       return { status: "forbidden", role: role || "unknown" };
     }
@@ -102,8 +98,10 @@ export async function getAuthenticatedResearcher(): Promise<ResearcherAuthResult
         createdAt: toIsoOrNull(user.createdAt),
       },
     };
-  } catch {
-    return { status: "unauthenticated" };
+  } catch (error) {
+    unstable_rethrow(error);
+    console.error("Researcher auth database lookup failed:", error instanceof Error ? error.message : "unknown error");
+    throw error;
   }
 }
 
@@ -112,10 +110,17 @@ export async function requireResearcherForPage(): Promise<
   | { authorized: false; role: string }
 > {
   const result = await getAuthenticatedResearcher();
-  if (result.status === "unauthenticated") redirect("/login");
+
+  if (result.status === "unauthenticated") {
+    redirect(
+      result.reason === "invalid" ? "/login?session=invalid" : "/login"
+    );
+  }
+
   if (result.status === "forbidden") {
     return { authorized: false, role: result.role };
   }
+
   return { authorized: true, researcher: result.researcher };
 }
 
@@ -124,23 +129,30 @@ export async function requireResearcherApi(): Promise<
   | { ok: false; response: NextResponse }
 > {
   const result = await getAuthenticatedResearcher();
+
   if (result.status === "unauthenticated") {
     return {
       ok: false,
-      response: NextResponse.json(
-        { success: false, message: "Authentication required." },
-        { status: 401 }
+      response: applyNoStoreHeaders(
+        NextResponse.json(
+          { success: false, message: "Authentication required." },
+          { status: 401 }
+        )
       ),
     };
   }
+
   if (result.status === "forbidden") {
     return {
       ok: false,
-      response: NextResponse.json(
-        { success: false, message: "Researcher role access required." },
-        { status: 403 }
+      response: applyNoStoreHeaders(
+        NextResponse.json(
+          { success: false, message: "Researcher role access required." },
+          { status: 403 }
+        )
       ),
     };
   }
+
   return { ok: true, researcher: result.researcher };
 }

@@ -3,7 +3,6 @@
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
 import { Bell, ChevronDown, LogOut, Menu, Settings, UserCircle } from "lucide-react";
 import { useResearcherSidebar } from "@/components/researcher/ResearcherSidebarContext";
 import { useResearcherUser } from "@/components/researcher/ResearcherUserContext";
@@ -17,7 +16,6 @@ export default function ResearcherTopHeader({
   subtitle: string;
   unreadCount?: number;
 }) {
-  const router = useRouter();
   const { researcher } = useResearcherUser();
   const { isMobileOpen, openMobileMenu } = useResearcherSidebar();
 
@@ -55,10 +53,13 @@ export default function ResearcherTopHeader({
     if (loggingOut) return;
     setLoggingOut(true);
     try {
-      await fetch("/api/auth/logout", { method: "POST" });
+      await fetch("/api/auth/logout", {
+        method: "POST",
+        credentials: "same-origin",
+        cache: "no-store",
+      });
     } finally {
-      router.replace("/login");
-      router.refresh();
+      window.location.replace("/login");
     }
   }
 

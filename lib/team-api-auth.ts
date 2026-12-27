@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { applyNoStoreHeaders } from "@/lib/auth-config";
 import { getAuthenticatedStudent } from "@/lib/student-auth";
 import type { AuthenticatedStudent } from "@/lib/student-types";
 
@@ -10,18 +11,22 @@ export async function requireStudentApi(): Promise<
   if (auth.status === "unauthenticated") {
     return {
       ok: false,
-      response: NextResponse.json(
-        { success: false, message: "Authentication required." },
-        { status: 401 }
+      response: applyNoStoreHeaders(
+        NextResponse.json(
+          { success: false, message: "Authentication required." },
+          { status: 401 }
+        )
       ),
     };
   }
   if (auth.status === "forbidden") {
     return {
       ok: false,
-      response: NextResponse.json(
-        { success: false, message: "Student access required." },
-        { status: 403 }
+      response: applyNoStoreHeaders(
+        NextResponse.json(
+          { success: false, message: "Student access required." },
+          { status: 403 }
+        )
       ),
     };
   }

@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { applyNoStoreHeaders } from "@/lib/auth-config";
 import { getAuthenticatedStudent } from "@/lib/student-auth";
 import { getStudentDashboardData } from "@/lib/student-dashboard";
 
@@ -7,30 +8,38 @@ export async function GET() {
     const auth = await getAuthenticatedStudent();
 
     if (auth.status === "unauthenticated") {
-      return NextResponse.json(
-        { success: false, message: "Authentication required." },
-        { status: 401 }
+      return applyNoStoreHeaders(
+        NextResponse.json(
+          { success: false, message: "Authentication required." },
+          { status: 401 }
+        )
       );
     }
 
     if (auth.status === "forbidden") {
-      return NextResponse.json(
-        { success: false, message: "Student role access required." },
-        { status: 403 }
+      return applyNoStoreHeaders(
+        NextResponse.json(
+          { success: false, message: "Student role access required." },
+          { status: 403 }
+        )
       );
     }
 
     const data = await getStudentDashboardData(auth.student);
 
-    return NextResponse.json({
-      success: true,
-      data,
-    });
+    return applyNoStoreHeaders(
+      NextResponse.json({
+        success: true,
+        data,
+      })
+    );
   } catch (error) {
     console.error("Student dashboard API error:", error);
-    return NextResponse.json(
-      { success: false, message: "Unable to load student dashboard data." },
-      { status: 500 }
+    return applyNoStoreHeaders(
+      NextResponse.json(
+        { success: false, message: "Unable to load student dashboard data." },
+        { status: 500 }
+      )
     );
   }
 }
